@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@/utils/url";
 import { SITE_TITLE } from "@/consts";
 
 const Tag = Astro.url.pathname === "/" ? "h1" : "div";
@@ -11,7 +12,7 @@ const { color = false } = Astro.props;
 ---
 
 <Tag class:list={[{ color: color }]}>
-  <a href="/">
+  <a href={withBase("/")}>
     <svg
       role="img"
       aria-label={SITE_TITLE}

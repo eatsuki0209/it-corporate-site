@@ -1,12 +1,13 @@
 ---
+import { withBase } from "@/utils/url";
 import { NAV_LINKS } from "@/consts";
 import Button from "./Button.astro";
 
 const isCurrentPage = (href: string) => {
-  let pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, "");
-  if (pathname.at(0) !== "/") pathname = "/" + pathname;
-  if (pathname.at(-1) !== "/") pathname += "/";
-  return pathname === href || (href !== "/" && pathname.startsWith(href));
+  const pathname = Astro.url.pathname;
+  return (
+    pathname === href || (href !== withBase("/") && pathname.startsWith(href))
+  );
 };
 ---
 

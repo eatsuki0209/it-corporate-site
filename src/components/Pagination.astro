@@ -17,7 +17,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => {
 });
 
 const getPageUrl = (pageNumber: number) => {
-  return pageNumber === 1 ? baseUrl : `${baseUrl}/${pageNumber}`;
+  return pageNumber === 1 ? baseUrl : `${baseUrl}${pageNumber}/`;
 };
 ---
 

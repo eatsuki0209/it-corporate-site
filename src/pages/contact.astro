@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@/utils/url";
 import PageLayout from "@/layouts/PageLayout.astro";
 import Button from "@/components/Button.astro";
 
@@ -98,7 +99,8 @@ const description =
       <input type="checkbox" name="policy" required />
       <p class="heading">
         <span>
-          <a target="_blank" href="/privacy-policy">個人情報の取り扱い</a
+          <a target="_blank" href={withBase("/privacy-policy/")}
+            >個人情報の取り扱い</a
           >に同意する
         </span>
         <span class="required-text">必須</span>

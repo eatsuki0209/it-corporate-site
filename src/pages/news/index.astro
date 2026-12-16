@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { withBase } from "@/utils/url";
 
 import PageLayout from "@/layouts/PageLayout.astro";
 import Button from "@/components/Button.astro";
@@ -20,7 +21,7 @@ const description =
     {
       posts.map((post) => (
         <li>
-          <Button class="link" href={`/news/${post.id}`}>
+          <Button class="link" href={withBase(`/news/${post.id}/`)}>
             <FormattedDate date={post.data.publishDate} />
             <span>{post.data.title}</span>
           </Button>
