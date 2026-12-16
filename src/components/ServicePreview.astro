@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import { withBase } from "@/utils/url";
+
+import { routes } from "@/consts";
 
 import Button from "./Button.astro";
 
@@ -25,7 +26,7 @@ const { post } = Astro.props;
     <p class="description"><span>{post.data.description}</span></p>
 
     <div class="service-button">
-      <Button variant="filled" href={withBase(`/services/${post.id}/`)}>
+      <Button variant="filled" href={routes.services(post.id)}>
         詳細を見る
       </Button>
     </div>

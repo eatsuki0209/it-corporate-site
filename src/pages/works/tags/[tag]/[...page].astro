@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import type { GetStaticPathsOptions } from "astro";
-import { withBase } from "@/utils/url";
+
+import { links, routes } from "@/consts";
 
 import PageLayout from "@/layouts/PageLayout.astro";
 import Tag from "@/components/Tag.astro";
@@ -47,14 +48,14 @@ const description =
 
         <ul class="tags">
           <li>
-            <Tag tag="全て" href={withBase("/works/")} />
+            <Tag tag="全て" href={links.works.href} />
           </li>
           {
             uniqueTags.map((uniqueTag) => (
               <li>
                 <Tag
                   tag={uniqueTag}
-                  href={withBase(`/works/tags/${uniqueTag}/`)}
+                  href={routes.worksTags(uniqueTag)}
                   selected={uniqueTag === tag}
                 />
               </li>
@@ -75,7 +76,7 @@ const description =
         }
       </Grid>
 
-      <Pagination page={page} baseUrl={withBase(`/works/tags/${tag}/`)} />
+      <Pagination page={page} baseUrl={routes.worksTags(tag)} />
     </div>
   </div>
 </PageLayout>

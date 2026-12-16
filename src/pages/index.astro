@@ -1,8 +1,10 @@
 ---
-import { withBase } from "@/utils/url";
 import { getCollection } from "astro:content";
 
+import { links } from "@/consts";
+
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
 import Button from "@/components/Button.astro";
 import Grid from "@/components/Grid.astro";
 import Hero from "@/components/Hero.astro";
@@ -31,8 +33,8 @@ const workPosts = (await getCollection("work"))
         </div>
 
         <div class="section-button">
-          <Button variant="outlined" href={withBase("/services/")} hasNext>
-            サービス一覧を見る
+          <Button variant="outlined" href={links.services.href} hasNext>
+            {links.services.label}一覧を見る
           </Button>
         </div>
       </div>
@@ -55,8 +57,8 @@ const workPosts = (await getCollection("work"))
         </Grid>
 
         <div class="section-button">
-          <Button variant="outlined" href={withBase("/works/")} hasNext>
-            実績一覧を見る
+          <Button variant="outlined" href={links.works.href} hasNext>
+            {links.works.label}一覧を見る
           </Button>
         </div>
       </div>

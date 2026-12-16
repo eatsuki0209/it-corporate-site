@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
-import { withBase } from "@/utils/url";
+
+import { links } from "@/consts";
 
 import ArticleLayout from "@/layouts/ArticleLayout.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
@@ -24,8 +25,8 @@ const { Content } = await render(entry);
 <ArticleLayout
   title={entry.data.title}
   description={entry.data.description}
-  backLabel="お知らせ"
-  backHref={withBase("/news/")}
+  backLabel={links.news.label}
+  backHref={links.news.href}
 >
   <div class="header">
     <h1>{entry.data.title}</h1>

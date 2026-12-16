@@ -1,12 +1,12 @@
 ---
-import { withBase } from "@/utils/url";
-import { NAV_LINKS } from "@/consts";
+import { links } from "@/consts";
+
 import Button from "./Button.astro";
 
 const isCurrentPage = (href: string) => {
   const pathname = Astro.url.pathname;
   return (
-    pathname === href || (href !== withBase("/") && pathname.startsWith(href))
+    pathname === href || (href !== links.home.href && pathname.startsWith(href))
   );
 };
 ---
@@ -14,7 +14,7 @@ const isCurrentPage = (href: string) => {
 <nav>
   <ul>
     {
-      NAV_LINKS.map(({ href, label }) => (
+      Object.values(links).map(({ href, label }) => (
         <li>
           <Button
             aria-current={isCurrentPage(href) ? "page" : null}

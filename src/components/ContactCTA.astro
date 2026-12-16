@@ -1,13 +1,12 @@
 ---
-import { withBase } from "@/utils/url";
+import { links } from "@/consts";
+
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
-
-const slug = withBase("/contact/");
 ---
 
 {
-  Astro.url.pathname !== slug && (
+  Astro.url.pathname !== links.contact.href && (
     <aside>
       <div class="container">
         <div class="inner">
@@ -28,11 +27,11 @@ const slug = withBase("/contact/");
             <Button
               size="large"
               variant="primary"
-              href={slug}
+              href={links.contact.href}
               id="contact-cta-button"
             >
               <Icon icon="envelope" size="2rem" />
-              お問い合わせ
+              {links.contact.label}
             </Button>
           </div>
         </div>

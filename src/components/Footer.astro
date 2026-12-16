@@ -1,5 +1,6 @@
 ---
-import { NAV_LINKS } from "@/consts";
+import { links } from "@/consts";
+
 import Logo from "./Logo.astro";
 
 const currentYear = new Date().getFullYear();
@@ -21,7 +22,7 @@ const currentYear = new Date().getFullYear();
         <nav>
           <ul class="nav-list">
             {
-              NAV_LINKS.map(({ href, label }) => (
+              Object.values(links).map(({ href, label }) => (
                 <li>
                   <a class="nav-link" href={href}>
                     {label}
