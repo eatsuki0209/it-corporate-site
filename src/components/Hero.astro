@@ -173,7 +173,7 @@ import HeroBackground3 from "@/assets/hero-background3.jpg";
 </style>
 
 <script>
-  let slideInterval: NodeJS.Timeout | null;
+  let slideInterval: ReturnType<typeof setInterval> | null;
 
   document.addEventListener("astro:page-load", () => {
     const slides = document.querySelectorAll(".slide");
