@@ -1,16 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { iconPaths } from "@/components/IconPaths";
+import { iconPaths } from "@/consts";
 
 interface Props {
-  icon: keyof typeof iconPaths;
+  name: keyof typeof iconPaths;
   color?: string;
   size?: string;
   class?: string;
 }
 
-const { color = "currentcolor", icon, size, class: className } = Astro.props;
-const iconPath = iconPaths[icon];
+const { name, color = "currentcolor", size, class: className } = Astro.props;
+const iconPath = iconPaths[name];
 
 const attrs: HTMLAttributes<"svg"> = {};
 if (size) attrs.style = { "--size": size };

@@ -25,7 +25,7 @@ const getPageUrl = (pageNumber: number) => {
   <ul>
     <li>
       <a href={page.url.prev} aria-disabled={page.url.prev ? "false" : "true"}>
-        <Icon icon="arrow-prev-small" />
+        <Icon name="arrow-prev-small" />
         <span class="sr-only">前のページ</span>
       </a>
     </li>
@@ -46,7 +46,7 @@ const getPageUrl = (pageNumber: number) => {
 
     <li>
       <a href={page.url.next} aria-disabled={page.url.next ? "false" : "true"}>
-        <Icon icon="arrow-next-small" />
+        <Icon name="arrow-next-small" />
         <span class="sr-only">次のページ</span>
       </a>
     </li>
