@@ -1,7 +1,7 @@
 /* Global variables */
 :root {
   /* Colors */
-  --color-background: light-dark(#F8F8F8, #2a363d);
+  --color-background: light-dark(#f8f8f8, #2a363d);
   --color-background-variant: light-dark(#cfdce3, #364d57);
   --color-background-subtle: light-dark(#dee1e2, #37434b);
   --color-on-background: light-dark(#171c1f, #fafcfd);
@@ -64,12 +64,11 @@
 }
 
 @font-face {
-  font-family: 'Local Noto Sans JP';
+  font-family: "Local Noto Sans JP";
   src:
     /* Windows用 */
-    local('Noto Sans JP'),
-    /* Android用 */
-    local('Noto Sans CJK JP Regular');
+    local("Noto Sans JP"),
+    /* Android用 */ local("Noto Sans CJK JP Regular");
 }
 
 body {
